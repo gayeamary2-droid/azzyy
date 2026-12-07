@@ -1,0 +1,18 @@
+{
+  "name": "Lueur — Complicité & Communication à deux",
+  "short_name": "Lueur",
+  "description": "Application conviviale qui aide les couples à mieux communiquer, renforcer leur complicité et gérer leur relation au quotidien.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF6F1",
+  "theme_color": "#D96B52",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF6F1" />
+  <meta name="description" content="Lueur — L'application mobile conviviale qui aide les couples à mieux communiquer, renforcer leur complicité et cultiver leur relation au quotidien." />
+  <title>Lueur — Complicité &amp; Communication à deux</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desktop-stage">
+    <div class="phone-shell" id="phone-shell" role="application" aria-label="Application Lueur">
+
+      <!-- Écran de verrouillage PIN facultatif -->
+      <div class="pin-overlay hidden" id="pin-overlay" role="dialog" aria-modal="true" aria-labelledby="pin-title">
+        <div class="pin-card">
+          <div class="brand-mark-lg" aria-hidden="true">✦</div>
+          <h2 id="pin-title">Espace protégé</h2>
+          <p class="muted-text">Entrez votre code confidentiel pour accéder à Lueur.</p>
+          <div class="pin-dots" id="pin-dots" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <p class="pin-error hidden" id="pin-error">Code incorrect. Réessayez doucement.</p>
+          <div class="pin-keypad" id="pin-keypad">
+            <button type="button" data-digit="1">1</button>
+            <button type="button" data-digit="2">2</button>
+            <button type="button" data-digit="3">3</button>
+            <button type="button" data-digit="4">4</button>
+            <button type="button" data-digit="5">5</button>
+            <button type="button" data-digit="6">6</button>
+            <button type="button" data-digit="7">7</button>
+            <button type="button" data-digit="8">8</button>
+            <button type="button" data-digit="9">9</button>
+            <button type="button" data-action="safety" class="pin-action-safety" title="Aide &amp; sécurité">Aide</button>
+            <button type="button" data-digit="0">0</button>
+            <button type="button" data-action="back" title="Effacer">⌫</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- En-tête mobile -->
+      <header class="app-header">
+        <div class="header-top">
+          <div class="brand-lockup">
+            <span class="brand-logo" aria-hidden="true">✦</span>
+            <div>
+              <h1 class="brand-name">Lueur</h1>
+              <p class="brand-sub" id="header-subtitle">Ensemble au quotidien</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="icon-btn safety-trigger" id="btn-open-safety" title="Soutien, sécurité &amp; écoute" aria-label="Soutien, sécurité et écoute">
+              <span aria-hidden="true">🛡️</span>
+            </button>
+            <button type="button" class="icon-btn" id="btn-open-settings" title="Confidentialité, profil &amp; rappels" aria-label="Confidentialité, profil et rappels">
+              <span aria-hidden="true">⚙️</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sélecteur d'utilisation : Ensemble ou Séparément -->
+        <div class="mode-switcher" role="tablist" aria-label="Mode d'utilisation">
+          <button type="button" class="mode-pill active" data-mode="together" role="tab" aria-selected="true" id="mode-btn-together">
+            🤝 Ensemble
+          </button>
+          <button type="button" class="mode-pill" data-mode="partnerA" role="tab" aria-selected="false" id="mode-btn-a">
+            🌿 <span id="label-partner-a">Camille</span>
+          </button>
+          <button type="button" class="mode-pill" data-mode="partnerB" role="tab" aria-selected="false" id="mode-btn-b">
+            ☀️ <span id="label-partner-b">Sacha</span>
+          </button>
+        </div>
+
+        <!-- Bandeau rappel / confidentialité contextuel -->
+        <div class="privacy-ribbon" id="privacy-ribbon">
+          <span class="privacy-dot" aria-hidden="true"></span>
+          <span id="privacy-ribbon-text">Mode Ensemble · Vos réponses restent sur cet appareil</span>
+        </div>
+      </header>
+
+      <!-- Bandeau d'alerte sécurité bienveillant (si mots sensibles détectés) -->
+      <div class="safety-inline-banner hidden" id="safety-inline-banner" role="alert">
+        <div class="safety-inline-content">
+          <strong>Vous méritez de vous sentir en sécurité.</strong>
+          <p>Si vous ressentez de la peur, subissez des violences ou êtes en danger, vous n'êtes pas seul·e. Des ressources confidentielles existent.</p>
+          <div class="safety-inline-actions">
+            <button type="button" class="btn-safety-primary" id="btn-banner-safety">Voir les numéros d'aide</button>
+            <button type="button" class="btn-safety-ghost" id="btn-banner-dismiss">Fermer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contenu principal -->
+      <main class="app-main" id="app-main" tabindex="-1">
+        <!-- Vue dynamique injectée par app.js -->
+      </main>
+
+      <!-- Navigation inférieure (5 onglets clairs) -->
+      <nav class="bottom-nav" aria-label="Navigation principale">
+        <button type="button" class="nav-item active" data-tab="home" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">🏡</span>
+          <span class="nav-label">Accueil</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="advice">
+          <span class="nav-icon" aria-hidden="true">💡</span>
+          <span class="nav-label">Conseils</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="play">
+          <span class="nav-icon" aria-hidden="true">🎲</span>
+          <span class="nav-label">À deux</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="talk">
+          <span class="nav-icon" aria-hidden="true">💬</span>
+          <span class="nav-label">Dialoguer</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="space">
+          <span class="nav-icon" aria-hidden="true">📖</span>
+          <span class="nav-label">Nous</span>
+        </button>
+      </nav>
+
+      <!-- Toast discret -->
+      <div class="toast hidden" id="app-toast" role="status" aria-live="polite"></div>
+
+      <!-- Modale générique / feuille inférieure -->
+      <div class="sheet-backdrop hidden" id="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="sheet-panel" id="sheet-panel">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-header">
+            <h2 id="sheet-title">Titre</h2>
+            <button type="button" class="icon-btn" id="sheet-close" aria-label="Fermer">✕</button>
+          </div>
+          <div class="sheet-body" id="sheet-body"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
