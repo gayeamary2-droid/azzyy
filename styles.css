@@ -1036,6 +1036,38 @@ button {
   background: linear-gradient(135deg, #FF7900, #E05A00);
 }
 
+/* Blocs publicitaires AdSense (un par onglet, en fin de contenu) */
+.ad-unit {
+  margin: 4px 0 14px;
+  min-width: 0;
+}
+
+.ad-unit[hidden],
+.ad-unit:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}
+
+.ad-unit-label {
+  display: none;
+  margin-bottom: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.ad-unit:has(ins.adsbygoogle[data-ad-status="filled"]) {
+  padding: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.ad-unit:has(ins.adsbygoogle[data-ad-status="filled"]) .ad-unit-label {
+  display: block;
+}
+
 .pay-demo-note {
   background: var(--bg-amber-soft);
   border: 1px solid rgba(201, 134, 43, 0.3);
