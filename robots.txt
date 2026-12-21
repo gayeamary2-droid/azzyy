@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://gayeamary2-droid.github.io/azzyy/sitemap.xml
