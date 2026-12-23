@@ -331,22 +331,8 @@
     });
   }
 
-  // --- PUBLICITÉ (Google AdSense) ---
-  // Remplacez ces identifiants fictifs par les vrais "data-ad-slot" créés dans
-  // AdSense > Annonces > Par bloc d'annonces (un bloc responsive par onglet).
-  const ADSENSE_CLIENT = "ca-pub-7887787402224878";
-  const AD_SLOTS = {
-    home: "1000000001",
-    advice: "1000000002",
-    play: "1000000003",
-    talk: "1000000004",
-    space: "1000000005",
-  };
-  // render() est appelé à chaque interaction : chaque onglet garde son propre
-  // bloc d'annonce, placé hors de la vue reconstruite et simplement masqué/affiché,
-  // afin de ne jamais recharger ni redemander une annonce à chaque rendu.
-  const adUnitCache = {};
-
+  // Publicité : Annonces automatiques AdSense (script dans index.html),
+  // placées par Google directement depuis le compte AdSense.
   function getViewContainer() {
     const main = document.getElementById("app-main");
     let view = document.getElementById("app-view");
@@ -356,39 +342,6 @@
       main.prepend(view);
     }
     return view;
-  }
-
-  function createAdUnit(tab) {
-    const unit = document.createElement("aside");
-    unit.className = "ad-unit";
-    unit.dataset.adTab = tab;
-    unit.setAttribute("aria-label", "Publicité");
-    unit.innerHTML = `
-      <span class="ad-unit-label">Publicité</span>
-      <ins class="adsbygoogle"
-        style="display:block"
-        data-ad-client="${ADSENSE_CLIENT}"
-        data-ad-slot="${AD_SLOTS[tab]}"
-        data-ad-format="auto"
-        data-full-width-responsive="true"></ins>
-    `;
-    return unit;
-  }
-
-  function showAdForTab(tab) {
-    Object.values(adUnitCache).forEach((unit) => {
-      unit.hidden = unit.dataset.adTab !== tab;
-    });
-    if (!AD_SLOTS[tab] || adUnitCache[tab]) return;
-
-    const unit = createAdUnit(tab);
-    adUnitCache[tab] = unit;
-    document.getElementById("app-main").append(unit);
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch (err) {
-      // Bloqueur de publicité ou script indisponible : l'application continue normalement.
-    }
   }
 
   function render() {
@@ -402,7 +355,6 @@
     };
     const tab = views[state.activeTab] ? state.activeTab : "home";
     getViewContainer().innerHTML = views[tab]();
-    showAdForTab(tab);
     bindViewEvents();
   }
 
