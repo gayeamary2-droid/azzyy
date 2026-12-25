@@ -1,0 +1,226 @@
+:root {
+  color-scheme: light;
+  --public-bg: #faf6f1;
+  --public-card: #fff;
+  --public-text: #2b2420;
+  --public-muted: #6c5f58;
+  --public-border: #e8ddd2;
+  --public-accent: #ba533c;
+  --public-sage: #3b5d4f;
+  font-family: Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  color: var(--public-text);
+  background: var(--public-bg);
+  line-height: 1.7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+a {
+  color: var(--public-sage);
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 3px solid #d96b52;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.public-header,
+.public-footer {
+  padding: 18px max(20px, calc((100% - 1040px) / 2));
+  background: var(--public-card);
+}
+
+.public-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--public-border);
+}
+
+.public-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--public-text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.public-brand img {
+  width: 30px;
+  height: 30px;
+}
+
+.public-nav,
+.public-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.public-nav a {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.public-main {
+  width: min(100% - 32px, 780px);
+  margin: 42px auto 64px;
+}
+
+.public-main h1,
+.public-main h2,
+.public-main h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.25;
+}
+
+.public-main h1 {
+  margin: 0 0 14px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.035em;
+}
+
+.public-main h2 {
+  margin: 34px 0 10px;
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+}
+
+.public-main h3 {
+  margin: 24px 0 8px;
+  font-size: 1.18rem;
+}
+
+.public-main p,
+.public-main li {
+  font-size: 1rem;
+}
+
+.public-main p {
+  margin: 0 0 16px;
+}
+
+.public-main ul,
+.public-main ol {
+  padding-left: 1.4rem;
+}
+
+.public-main li {
+  margin: 0 0 9px;
+}
+
+.public-intro {
+  margin: 0 0 24px;
+  color: var(--public-muted);
+  font-size: 1.15rem !important;
+}
+
+.public-kicker {
+  margin: 0 0 8px;
+  color: var(--public-accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.public-card,
+.public-note {
+  margin: 24px 0;
+  padding: 20px 22px;
+  border: 1px solid var(--public-border);
+  border-radius: 18px;
+  background: var(--public-card);
+}
+
+.public-note {
+  border-left: 4px solid var(--public-sage);
+}
+
+.public-card h2,
+.public-note h2 {
+  margin-top: 0;
+}
+
+.public-card p:last-child,
+.public-note p:last-child {
+  margin-bottom: 0;
+}
+
+.public-related {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.public-related a {
+  display: block;
+  padding: 16px;
+  border: 1px solid var(--public-border);
+  border-radius: 14px;
+  background: var(--public-card);
+  font-weight: 700;
+}
+
+.public-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  border-top: 1px solid var(--public-border);
+  color: var(--public-muted);
+  font-size: 0.85rem;
+}
+
+.public-footer nav a {
+  font-weight: 600;
+}
+
+@media (max-width: 620px) {
+  .public-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 18px;
+  }
+
+  .public-nav {
+    gap: 6px 14px;
+  }
+
+  .public-nav a {
+    font-size: 0.83rem;
+  }
+
+  .public-main {
+    width: min(100% - 28px, 780px);
+    margin: 30px auto 46px;
+  }
+
+  .public-card,
+  .public-note {
+    padding: 16px;
+  }
+
+  .public-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 18px;
+  }
+}
